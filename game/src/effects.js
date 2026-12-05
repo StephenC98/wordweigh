@@ -21,6 +21,10 @@ export function createEffects(stage, layer) {
   function update(dt) {
     time += dt;
     trauma = Math.max(0, trauma - dt * 1.6);
+    if (trauma === 0) {
+      stage.style.setProperty('--shake', 'translate(0, 0)'); // exactly at rest
+      return;
+    }
     const s = trauma * trauma;
     const x = s * 14 * Math.sin(time * 61.3);
     const y = s * 10 * Math.sin(time * 47.9 + 1.3);

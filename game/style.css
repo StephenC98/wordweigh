@@ -213,3 +213,11 @@ h1 { font: 900 84px/1 Georgia, serif; letter-spacing: 6px; margin: 0; text-shado
 /* Reduced motion: no shake, no pulsing, quick fades. */
 .reduce-motion .start, .reduce-motion #hud-time.urgent, .reduce-motion .kb-key.kb-changed { animation: none; }
 .reduce-motion .spark { display: none; }
+/* Perfect balance: the word tiles squash and spring back past their size (back ease). */
+#word-line.celebrate .tile { animation: celebrate .42s cubic-bezier(.34, 1.8, .5, 1) both; }
+#word-line.celebrate .tile:nth-child(2n) { animation-delay: .03s; }
+#word-line.celebrate .tile:nth-child(3n) { animation-delay: .06s; }
+@keyframes celebrate { 0% { transform: scale(1.3, .7); } 100% { transform: scale(1, 1); } }
+/* Reduced motion also reduces flashing: a soft tint instead of a bright burst. */
+.reduce-motion.flash-perfect::after, .reduce-motion.flash-bad::after, .reduce-motion.flash-close::after { opacity: .35; animation: none; }
+.reduce-motion #word-line.celebrate .tile, .reduce-motion #word-line.wiggle { animation: none; }

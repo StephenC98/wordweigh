@@ -89,6 +89,13 @@ export function createHud() {
     els.equation.innerHTML = `${weightEquation(typed, table)} <span class="eq-target">/ target ${target}</span>`;
   }
 
+  /** Squash-and-stretch pop of the word tiles (a perfect balance). */
+  function celebrateWord() {
+    els.word.classList.remove('celebrate', 'wiggle');
+    void els.word.offsetWidth;
+    els.word.classList.add('celebrate');
+  }
+
   /** Wiggle the word line (a rejected entry). */
   function shakeWord() {
     els.word.classList.remove('wiggle');
@@ -115,7 +122,7 @@ export function createHud() {
     shownScore = value;
   }
 
-  return { update, setModifier, setReadout, setWord, shakeWord, showVerdict, hideVerdict, resetScore };
+  return { update, setModifier, setReadout, setWord, celebrateWord, shakeWord, showVerdict, hideVerdict, resetScore };
 }
 
 /** The title, pause and results panels. `onStart` runs when a start / play-again button is clicked. */

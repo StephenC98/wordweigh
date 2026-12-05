@@ -165,6 +165,7 @@ function createGame() {
       case VERDICT.PERFECT: {
         audio.perfect(out.streak);
         scale.setLevelGlow(true);
+        hud.celebrateWord();
         fx.sparks(x, y + 40, 30 + out.streak * 6);
         fx.flash('perfect');
         fx.shake(0.25);
